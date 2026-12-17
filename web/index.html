@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="把一张图变成可旋转、可导出的模型。在本地探索轮廓、深度和粒子。">
+  <meta name="theme-color" content="#0e1015">
+  <title>塑形 · 单图 3D 实验室</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="bar">
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">◇</span><span>塑形<span class="brand-eng"> / FORMFIELD</span></span></a>
+    <span class="local"><i></i> 本地工作区</span>
+  </div></header>
+  <main class="wrap">
+    <section class="intro"><div class="eyebrow"><span></span> IMAGE TO 3D <span class="eyebrow-index">/ 01</span></div>
+      <h1>单图 3D 实验室<span>.</span></h1>
+      <p>从一张图开始，塑成可旋转的模型，再看它化作粒子。</p>
+    </section>
+    <div class="workspace">
+      <aside class="panel settings" aria-label="生成设置">
+        <div class="section-head"><h2>生成模型</h2><span class="number">01 / INPUT</span></div>
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+          <span class="drop-icon" aria-hidden="true">↑</span><b>选择图片或拖到这里</b>
+          <span>PNG / JPG / WEBP · 10 MB 以内</span>
+        </label>
+        <div class="source"><img id="thumb" src="/sample.png" alt=""><div><span>当前图片</span><b id="source-name">琥珀机器人 · 示例</b></div><button type="button" class="text-btn" id="sample">用示例</button></div>
+        <div class="divider"></div>
+        <label class="fieldcap" for="mode">生成方式</label>
+        <select id="mode"><option value="relief">离线浮雕</option><option value="ai">AI 补全 3D · TripoSR</option></select>
+        <p class="hint" id="mode-note">根据轮廓和明暗生成正面起伏，背面为平底，不是完整重建。</p>
+        <div id="relief-controls">
+          <label class="range-label" for="depth">浮雕起伏 <output id="depth-value">58%</output></label>
+          <input id="depth" type="range" min="0" max="100" value="58">
+          <label class="check"><input id="mask" type="checkbox" checked> 尝试移除纯色背景</label>
+        </div>
+        <button type="button" id="generate" class="accent"><span aria-hidden="true">▷</span> 生成模型</button>
+        <p class="status" id="status" aria-live="polite">正在加载示例…</p>
+      </aside>
+      <section class="panel stage" aria-label="三维预览">
+        <div class="stage-head"><div class="section-head"><h2>三维预览</h2><span class="number">02 / VIEWPORT</span></div><span class="stage-badge"><i></i> <span id="result-type">离线浮雕</span></span></div>
+        <div class="viewport" id="viewport">
+          <canvas id="view" tabindex="0" aria-label="三维预览。方向键旋转，加号和减号缩放，Home复位。"></canvas>
+          <div class="viewport-corner" aria-hidden="true"><span>●</span> LIVE VIEW</div>
+          <div class="viewport-hint" id="view-hint">拖动旋转 · 滚轮缩放</div>
+          <div class="views"><button type="button" id="front" title="正视图">正视</button><button type="button" id="reset" title="重置视角">复位</button><button type="button" id="spin" aria-pressed="false">旋转</button></div>
+        </div>
+        <div class="stage-foot"><span id="stats">等待生成</span><button type="button" class="export" id="export" disabled><span aria-hidden="true">↓</span> 下载 GLB</button></div>
+      </section>
+    </div>
+    <section class="panel effects" aria-label="粒子特效">
+      <div class="section-head"><div><h2>粒子特效</h2><p>只影响预览，不会写入 GLB。</p></div><span class="number">03 / FX</span></div>
+      <div class="effect-grid">
+        <div><p class="fieldcap">效果模式</p><div class="segments" id="effects" role="group" aria-label="粒子模式">
+          <button type="button" data-mode="0" aria-pressed="true">关闭</button><button type="button" data-mode="1" aria-pressed="false">聚合</button><button type="button" data-mode="2" aria-pressed="false">爆散</button><button type="button" data-mode="3" aria-pressed="false">环绕</button>
+        </div></div>
+        <div><label class="range-label" for="density">粒子数量 <output id="density-value">2,400</output></label><input id="density" type="range" min="200" max="6000" step="100" value="2400"></div>
+        <div><label class="range-label" for="power">效果强度 <output id="power-value">55%</output></label><input id="power" type="range" min="0" max="100" value="55"></div>
+        <button type="button" class="replay" id="replay" disabled><span aria-hidden="true">↻</span> 重播</button>
+      </div>
+    </section>
+    <footer><span><i></i> 图片不会发送到外部服务</span><span>FORMFIELD <b>·</b> LOCAL EDITION</span></footer>
+    <noscript>请启用 JavaScript 以使用图片生成和三维预览。</noscript>
+  </main>
+</body></html>
